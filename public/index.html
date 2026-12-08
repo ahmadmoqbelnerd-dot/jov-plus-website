@@ -371,21 +371,22 @@
     <section id="portal" class="portal-grid">
       <div class="card">
         <h2 style="margin-bottom:8px;">🔑 بوابة تفعيل التلفزيون الفورية</h2>
-        <p style="color:var(--muted);font-size:14px;margin-bottom:18px;">أدخل رقم التلفزيون المكون من 5 أرقام (بدون JOV) الظاهر على شاشة التطبيق.</p>
+        <p style="color:var(--muted);font-size:14px;margin-bottom:18px;">أدخل رقم التلفزيون المكوّن من 5 أرقام الظاهر على شاشة التطبيق.</p>
 
         <label>رقم التلفزيون (5 أرقام فقط)</label>
         <input id="inpTvId" class="tv-id-input" type="text" maxlength="5" inputmode="numeric" placeholder="47281" />
 
         <label>اختر الباقة</label>
-        <select id="selPackage"></select>
+        <select id="selPackage" onchange="updatePaymentButtons()"></select>
 
         <label>رقم الواتساب (لإرسال نسخة من الفاتورة والكود)</label>
         <input id="inpPhone" type="tel" placeholder="96279xxxxxxx" />
 
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
-          <button class="btn btn-red" onclick="startPayment('card')">💳 الدفع بالبطاقة (Visa / Mastercard)</button>
-          <button class="btn btn-amber" onclick="startPayment('crypto')">🪙 الدفع بالعملات الرقمية (USDT / Crypto)</button>
+        <div id="paidPayBtns" style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+          <button class="btn btn-red" onclick="startPayment('card')">💳 الدفع بالبطاقة (<span dir="ltr">Visa / Mastercard</span>)</button>
+          <button class="btn btn-amber" onclick="startPayment('crypto')">🪙 الدفع بالعملات الرقمية (<span dir="ltr">USDT / Crypto</span>)</button>
         </div>
+        <button id="freeTrialBtn" class="btn btn-green" style="width:100%;display:none;" onclick="requestFreeTrial()">🎁 اطلب التجربة المجانية (24 ساعة) عبر واتساب</button>
 
         <div id="paymentResult" class="result-box">
           <div style="font-weight:900;color:#34d399;font-size:17px;">✅ تم الدفع والتفعيل السحابي بنجاح!</div>
@@ -551,6 +552,7 @@
           document.querySelectorAll(".pkg-card").forEach(c => c.classList.remove("selected"));
           card.classList.add("selected");
           sel.value = p.id;
+          updatePaymentButtons();
           document.getElementById("portal").scrollIntoView({ behavior: "smooth" });
         };
         grid.appendChild(card);
@@ -560,6 +562,27 @@
         opt.textContent = `${p.name} — ${p.priceJod} د.أ (${p.priceUsd}$) • ${p.days} يوم`;
         sel.appendChild(opt);
       });
+      updatePaymentButtons();
+    }
+
+    function updatePaymentButtons() {
+      const selId = document.getElementById("selPackage").value;
+      const pkg = (siteCfg && siteCfg.packages ? siteCfg.packages : []).find(p => p.id === selId);
+      const isFree = Boolean(pkg && Number(pkg.priceJod) === 0);
+      const paidBox = document.getElementById("paidPayBtns");
+      const freeBtn = document.getElementById("freeTrialBtn");
+      if (paidBox) paidBox.style.display = isFree ? "none" : "grid";
+      if (freeBtn) freeBtn.style.display = isFree ? "inline-flex" : "none";
+    }
+
+    function requestFreeTrial() {
+      const tvId = document.getElementById("inpTvId").value.replace(/\D/g, "");
+      if (!/^\d{5}$/.test(tvId)) {
+        return alert("⚠️ أدخل رقم تلفزيون صحيح مكون من 5 أرقام الظاهر على شاشة التطبيق.");
+      }
+      const wa = (siteCfg && siteCfg.supportWhatsapp) ? siteCfg.supportWhatsapp : "962775562006";
+      const msg = encodeURIComponent(`مرحباً، أريد طلب التجربة المجانية (24 ساعة) لتطبيق JOV+\nرقم التلفزيون: ${tvId}`);
+      window.open(`https://wa.me/${wa}?text=${msg}`, "_blank");
     }
 
     function copyDownloaderCode() {
