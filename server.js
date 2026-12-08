@@ -544,7 +544,26 @@ app.post("/api/admin/upload-apk", requireAdmin, uploadApk.single("apk"), async (
   }
   cfg.apkDownloadUrl = "/downloads/JOV_PLUS_LATEST.apk";
   await saveConfig(cfg);
-  res.json({ ok: true, url: cfg.apkDownloadUrl, size: req.file.size, apkVersion: cfg.apkVersion });
+
+  // Sync OTA update descriptor to Firebase <FIREBASE_URL>/config/app_update.json
+  const fb = (cfg.firebaseUrl || "").trim().replace(/\/+$/, "");
+  const versionName = cfg.apkVersion || "22.0";
+  const versionCode = parseInt((req.body && req.body.versionCode) || versionName, 10) || 22;
+  const notes = (req.body && req.body.updateNotes) ? String(req.body.updateNotes).trim() : "تحديث جديد لتحسين الأداء واستقرار البث";
+  const host = req.get("host");
+  const fullApkUrl = host ? `${req.protocol}://${host}/downloads/JOV_PLUS_LATEST.apk` : "https://jov-plus-website.onrender.com/downloads/JOV_PLUS_LATEST.apk";
+  const otaPayload = { versionCode, versionName, apkUrl: fullApkUrl, notes, updatedAt: Date.now() };
+  if (fb.startsWith("http")) {
+    try {
+      await fetch(`${fb}/config/app_update.json`, {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(otaPayload)
+      });
+    } catch {}
+  }
+
+  res.json({ ok: true, url: cfg.apkDownloadUrl, size: req.file.size, apkVersion: cfg.apkVersion, appUpdate: otaPayload });
 });
 
 if (require.main === module) {
