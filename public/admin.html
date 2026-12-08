@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JOV+ Website Admin CMS — إدارة الموقع والأسعار</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    :root { --bg:#06060a; --card:#11111a; --card2:#181826; --accent:#e50914; --green:#10b981; --text:#f4f4f5; --muted:#a1a1aa; --border:rgba(255,255,255,0.09); }
+    body { font-family:'Cairo',system-ui,sans-serif; background:radial-gradient(circle at 80% 0%, rgba(229,9,20,0.16), var(--bg) 50%); color:var(--text); min-height:100vh; padding:20px; }
+    .wrap { max-width:1180px; margin:0 auto; display:flex; flex-direction:column; gap:18px; }
+    .card { background:var(--card); border:1px solid var(--border); border-radius:18px; padding:20px; }
+    .login-box { max-width:420px; margin:80px auto; text-align:center; }
+    label { display:block; font-size:13px; font-weight:800; color:#d4d4d8; margin-bottom:5px; }
+    input, textarea, select { width:100%; background:#090910; border:1.5px solid rgba(255,255,255,0.13); color:#fff; border-radius:11px; padding:10px 13px; font-family:inherit; font-size:14px; font-weight:700; margin-bottom:12px; outline:none; }
+    input:focus, textarea:focus { border-color:var(--accent); }
+    .btn { border:none; border-radius:11px; padding:10px 16px; font-family:inherit; font-size:13.5px; font-weight:900; cursor:pointer; display:inline-flex; align-items:center; justify-content:center; gap:6px; }
+    .btn-red { background:linear-gradient(135deg,#ff2a3c,#e50914); color:#fff; }
+    .btn-green { background:linear-gradient(135deg,#10b981,#059669); color:#fff; }
+    .btn-glass { background:var(--card2); color:#fff; border:1px solid rgba(255,255,255,0.14); }
+    .tabs { display:flex; gap:8px; flex-wrap:wrap; }
+    .tab-btn { background:var(--card); border:1.5px solid var(--border); color:var(--muted); padding:9px 15px; border-radius:11px; font-family:inherit; font-size:13.5px; font-weight:800; cursor:pointer; }
+    .tab-btn.active { background:var(--accent); color:#fff; border-color:#ff2a3c; }
+    .section { display:none; flex-direction:column; gap:16px; }
+    .section.active { display:flex; }
+    .row-2 { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+    .row-3 { display:grid; grid-template-columns:1fr 1fr 1fr; gap:12px; }
+    @media(max-width:750px){ .row-2,.row-3{ grid-template-columns:1fr; } }
+    .item-row { background:var(--card2); border:1px solid var(--border); border-radius:12px; padding:12px; display:flex; flex-direction:column; gap:8px; margin-bottom:10px; }
+    .toast { position:fixed; bottom:20px; left:50%; transform:translateX(-50%); background:#181826; border:1.5px solid var(--green); color:#fff; padding:10px 20px; border-radius:99px; font-weight:800; display:none; z-index:999; }
+  </style>
+</head>
+<body>
+  <div id="loginView" class="card login-box">
+    <h2 style="margin-bottom:8px;">🔐 لوحة إدارة موقع JOV+</h2>
+    <p style="color:var(--muted);font-size:13.5px;margin-bottom:16px;">أدخل كلمة مرور الإدارة للمتابعة (الافتراضية: JovAdmin2026)</p>
+    <input id="loginPass" type="password" placeholder="كلمة المرور" />
+    <button class="btn btn-red" style="width:100%;" onclick="doLogin()">دخول</button>
+  </div>
+
+  <div id="cmsView" class="wrap" style="display:none;">
+    <header class="card" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
+      <div>
+        <h2>⚙️ إدارة محتوى موقع JOV+ (CMS)</h2>
+        <span style="font-size:12.5px;color:var(--muted);">تعديل النصوص، شريط الأخبار، السلايدر، الأسعار، الـ APK، وبوابات الدفع بدون أي تعديل على .env</span>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <a href="/" target="_blank" class="btn btn-glass" style="text-decoration:none;">🌐 معاينة الموقع</a>
+        <button class="btn btn-green" onclick="saveAllConfig()">💾 حفظ ونشر التغييرات</button>
+        <button class="btn btn-glass" onclick="doLogout()">🚪 خروج</button>
+      </div>
+    </header>
+
+    <div class="tabs">
+      <button class="tab-btn active" onclick="openTab('tContent', this)">📝 النصوص والأسئلة</button>
+      <button class="tab-btn" onclick="openTab('tTicker', this)">📰 شريط الأخبار</button>
+      <button class="tab-btn" onclick="openTab('tSlides', this)">🖼️ السلايدر والعروض</button>
+      <button class="tab-btn" onclick="openTab('tPackages', this)">💰 الأسعار والباقات</button>
+      <button class="tab-btn" onclick="openTab('tApk', this)">📥 Downloader و APK</button>
+      <button class="tab-btn" onclick="openTab('tPay', this)">💳 الدفع وكلمة المرور</button>
+    </div>
+
+    <!-- 1. Content & FAQ -->
+    <div id="tContent" class="section active card">
+      <h3>📝 النصوص الرئيسية ومعلومات التواصل</h3>
+      <label>عنوان الموقع (Title)</label><input id="cSiteTitle" />
+      <label>العنوان الرئيسي (Hero Headline)</label><input id="cHeroHeadline" />
+      <label>الوصف الرئيسي (Hero Description)</label><textarea id="cHeroDesc" rows="3"></textarea>
+      <label>رقم واتساب الدعم (بدون +)</label><input id="cWhatsapp" />
+      <h4 style="margin-top:8px;">❓ الأسئلة الشائعة</h4>
+      <div id="faqEditor"></div>
+      <button class="btn btn-glass" onclick="addFaq()">➕ إضافة سؤال</button>
+    </div>
+
+    <!-- 2. News Ticker -->
+    <div id="tTicker" class="section card">
+      <h3>📰 إدارة شريط الأخبار المتحرك (نمط الجزيرة)</h3>
+      <div id="tickerEditor"></div>
+      <button class="btn btn-glass" onclick="addTicker()">➕ إضافة خبر جديد</button>
+    </div>
+
+    <!-- 3. Slides & Offer Popup -->
+    <div id="tSlides" class="section card">
+      <h3>🖼️ السلايدر الرئيسي (رفع الصور مباشرة)</h3>
+      <div id="slidesEditor"></div>
+      <button class="btn btn-glass" onclick="addSlide()">➕ إضافة شريحة جديدة</button>
+      <hr style="border-color:var(--border);margin:14px 0;" />
+      <h3>🎁 نافذة العرض الخاص العائمة</h3>
+      <label><input type="checkbox" id="oEnabled" style="width:auto;margin-left:8px;" /> تفعيل نافذة العرض الخاص على الموقع</label>
+      <div class="row-2">
+        <div><label>عنوان العرض</label><input id="oTitle" /></div>
+        <div><label>شارة الخصم</label><input id="oBadge" /></div>
+      </div>
+      <label>نص العرض</label><input id="oText" />
+      <label>تاريخ/وقت انتهاء العد التنازلي (اختياري، مثال: 2026-12-31T23:59)</label><input id="oCountdown" />
+    </div>
+
+    <!-- 4. Packages -->
+    <div id="tPackages" class="section card">
+      <h3>💰 إدارة الباقات والأسعار</h3>
+      <div id="packagesEditor"></div>
+      <button class="btn btn-glass" onclick="addPackage()">➕ إضافة باقة</button>
+    </div>
+
+    <!-- 5. App Distribution -->
+    <div id="tApk" class="section card">
+      <h3>📥 إدارة Downloader ورفع ملف APK</h3>
+      <div class="row-2">
+        <div><label>رقم Downloader Code</label><input id="aDownloader" /></div>
+        <div><label>رقم إصدار التطبيق</label><input id="aVersion" /></div>
+      </div>
+      <hr style="border-color:var(--border);margin:10px 0;" />
+      <label>رفع ملف APK جديد مباشرة إلى الموقع (سيستبدل JOV_PLUS_LATEST.apk)</label>
+      <input type="file" id="apkFileInput" accept=".apk" />
+      <button class="btn btn-red" onclick="uploadApkFile()">⬆️ رفع ملف APK الآن</button>
+    </div>
+
+    <!-- 6. Payments & Password -->
+    <div id="tPay" class="section card">
+      <h3>💳 إعدادات بوابات الدفع والسحابة (بدون .env)</h3>
+      <label><input type="checkbox" id="pSandbox" style="width:auto;margin-left:8px;" /> تفعيل وضع التجربة (Sandbox Mode) لاختبار التفعيل الفوري</label>
+      <div class="row-2">
+        <div><label>رابط بوابة Mastercard / Visa</label><input id="pCardUrl" placeholder="https://..." /></div>
+        <div><label>مفتاح API للبطاقات (Card API Key)</label><input id="pCardKey" /></div>
+      </div>
+      <div class="row-2">
+        <div><label>رابط بوابة العملات الرقمية (Crypto / NOWPayments)</label><input id="pCryptoUrl" placeholder="https://..." /></div>
+        <div><label>مفتاح API للعملات الرقمية</label><input id="pCryptoKey" /></div>
+      </div>
+      <div class="row-2">
+        <div><label>رابط WhatsApp API (اختياري)</label><input id="pWaUrl" /></div>
+        <div><label>توكن WhatsApp API (اختياري)</label><input id="pWaToken" /></div>
+      </div>
+      <label>رابط Firebase Realtime Database</label><input id="pFirebaseUrl" />
+
+      <hr style="border-color:var(--border);margin:14px 0;" />
+      <h3>🔒 تغيير كلمة مرور لوحة الإدارة (/admin)</h3>
+      <div class="row-2">
+        <div><label>كلمة المرور الحالية</label><input id="pwCur" type="password" /></div>
+        <div><label>كلمة المرور الجديدة</label><input id="pwNew" type="password" /></div>
+      </div>
+      <button class="btn btn-glass" onclick="changeAdminPassword()">🔑 تحديث كلمة المرور</button>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    let cfg = null;
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.style.display = "block";
+      setTimeout(() => t.style.display = "none", 3200);
+    }
+
+    function openTab(id, btn) {
+      document.querySelectorAll(".section").forEach(s => s.classList.remove("active"));
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+      document.getElementById(id).classList.add("active");
+      btn.classList.add("active");
+    }
+
+    async function doLogin() {
+      const password = document.getElementById("loginPass").value;
+      const res = await fetch("/api/admin/login", {
+        method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ password })
+      });
+      const d = await res.json();
+      if (!d.ok) return alert("❌ " + (d.error || "فشل الدخول"));
+      await loadAdminConfig();
+    }
+
+    async function doLogout() {
+      await fetch("/api/admin/logout", { method: "POST" });
+      location.reload();
+    }
+
+    async function loadAdminConfig() {
+      const res = await fetch("/api/admin/config");
+      if (res.status === 401) return;
+      const d = await res.json();
+      if (!d.ok) return;
+      cfg = d.config;
+      document.getElementById("loginView").style.display = "none";
+      document.getElementById("cmsView").style.display = "flex";
+      populateForm();
+    }
+
+    function populateForm() {
+      document.getElementById("cSiteTitle").value = cfg.siteTitle || "";
+      document.getElementById("cHeroHeadline").value = cfg.heroHeadline || "";
+      document.getElementById("cHeroDesc").value = cfg.heroDescription || "";
+      document.getElementById("cWhatsapp").value = cfg.supportWhatsapp || "";
+
+      const op = cfg.offerPopup || {};
+      document.getElementById("oEnabled").checked = Boolean(op.enabled);
+      document.getElementById("oTitle").value = op.title || "";
+      document.getElementById("oBadge").value = op.badge || "";
+      document.getElementById("oText").value = op.text || "";
+      document.getElementById("oCountdown").value = op.countdownEnd || "";
+
+      document.getElementById("aDownloader").value = cfg.downloaderCode || "";
+      document.getElementById("aVersion").value = cfg.apkVersion || "";
+
+      const pay = cfg.payments || {};
+      document.getElementById("pSandbox").checked = Boolean(pay.sandboxMode);
+      document.getElementById("pCardUrl").value = pay.cardGatewayUrl || "";
+      document.getElementById("pCardKey").value = pay.cardApiKey || "";
+      document.getElementById("pCryptoUrl").value = pay.cryptoGatewayUrl || "";
+      document.getElementById("pCryptoKey").value = pay.cryptoApiKey || "";
+      document.getElementById("pWaUrl").value = pay.whatsappApiUrl || "";
+      document.getElementById("pWaToken").value = pay.whatsappApiToken || "";
+      document.getElementById("pFirebaseUrl").value = cfg.firebaseUrl || "";
+
+      renderFaqEditor();
+      renderTickerEditor();
+      renderSlidesEditor();
+      renderPackagesEditor();
+    }
+
+    function renderFaqEditor() {
+      const el = document.getElementById("faqEditor");
+      el.innerHTML = "";
+      (cfg.faq || []).forEach((f, i) => {
+        el.innerHTML += `<div class="item-row">
+          <input value="${f.q || ""}" onchange="cfg.faq[${i}].q=this.value" placeholder="السؤال" />
+          <input value="${f.a || ""}" onchange="cfg.faq[${i}].a=this.value" placeholder="الإجابة" />
+          <button class="btn btn-glass" onclick="cfg.faq.splice(${i},1);renderFaqEditor()">🗑️ حذف</button>
+        </div>`;
+      });
+    }
+    function addFaq() { cfg.faq = cfg.faq || []; cfg.faq.push({ q: "", a: "" }); renderFaqEditor(); }
+
+    function renderTickerEditor() {
+      const el = document.getElementById("tickerEditor");
+      el.innerHTML = "";
+      (cfg.newsTicker || []).forEach((n, i) => {
+        el.innerHTML += `<div class="item-row">
+          <input value="${n.text || ""}" onchange="cfg.newsTicker[${i}].text=this.value" placeholder="نص الخبر" />
+          <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+            <label style="margin:0;"><input type="checkbox" ${n.active !== false ? "checked" : ""} onchange="cfg.newsTicker[${i}].active=this.checked" style="width:auto;" /> مفعّل</label>
+            <button class="btn btn-glass" onclick="moveTicker(${i},-1)">⬆️</button>
+            <button class="btn btn-glass" onclick="moveTicker(${i},1)">⬇️</button>
+            <button class="btn btn-glass" onclick="cfg.newsTicker.splice(${i},1);renderTickerEditor()">🗑️</button>
+          </div>
+        </div>`;
+      });
+    }
+    function moveTicker(i, dir) {
+      const j = i + dir;
+      if (j < 0 || j >= cfg.newsTicker.length) return;
+      [cfg.newsTicker[i], cfg.newsTicker[j]] = [cfg.newsTicker[j], cfg.newsTicker[i]];
+      renderTickerEditor();
+    }
+    function addTicker() { cfg.newsTicker = cfg.newsTicker || []; cfg.newsTicker.push({ id: String(Date.now()), text: "", active: true }); renderTickerEditor(); }
+
+    function renderSlidesEditor() {
+      const el = document.getElementById("slidesEditor");
+      el.innerHTML = "";
+      (cfg.slides || []).forEach((s, i) => {
+        el.innerHTML += `<div class="item-row">
+          <div class="row-2">
+            <input value="${s.title || ""}" onchange="cfg.slides[${i}].title=this.value" placeholder="عنوان الشريحة" />
+            <input value="${s.ctaText || ""}" onchange="cfg.slides[${i}].ctaText=this.value" placeholder="نص الزر" />
+          </div>
+          <input value="${s.subtitle || ""}" onchange="cfg.slides[${i}].subtitle=this.value" placeholder="الوصف" />
+          <div class="row-2">
+            <input value="${s.imageUrl || ""}" onchange="cfg.slides[${i}].imageUrl=this.value" placeholder="رابط الصورة أو ارفع من جهازك" />
+            <input type="file" accept="image/*" onchange="uploadSlideImage(${i}, this)" />
+          </div>
+          <button class="btn btn-glass" onclick="cfg.slides.splice(${i},1);renderSlidesEditor()">🗑️ حذف الشريحة</button>
+        </div>`;
+      });
+    }
+    function addSlide() { cfg.slides = cfg.slides || []; cfg.slides.push({ id: String(Date.now()), title: "", subtitle: "", imageUrl: "", ctaText: "اشترك الآن" }); renderSlidesEditor(); }
+
+    async function uploadSlideImage(idx, input) {
+      if (!input.files || !input.files[0]) return;
+      const fd = new FormData();
+      fd.append("image", input.files[0]);
+      const res = await fetch("/api/admin/upload-image", { method: "POST", body: fd });
+      const d = await res.json();
+      if (d.ok) {
+        cfg.slides[idx].imageUrl = d.url;
+        renderSlidesEditor();
+        showToast("✅ تم رفع الصورة بنجاح");
+      } else alert("❌ فشل رفع الصورة");
+    }
+
+    function renderPackagesEditor() {
+      const el = document.getElementById("packagesEditor");
+      el.innerHTML = "";
+      (cfg.packages || []).forEach((p, i) => {
+        el.innerHTML += `<div class="item-row">
+          <div class="row-3">
+            <input value="${p.name || ""}" onchange="cfg.packages[${i}].name=this.value" placeholder="اسم الباقة" />
+            <input type="number" value="${p.priceJod || 0}" onchange="cfg.packages[${i}].priceJod=Number(this.value)" placeholder="السعر JOD" />
+            <input type="number" value="${p.priceUsd || 0}" onchange="cfg.packages[${i}].priceUsd=Number(this.value)" placeholder="السعر USD" />
+          </div>
+          <div class="row-3">
+            <input type="number" value="${p.days || 30}" onchange="cfg.packages[${i}].days=Number(this.value)" placeholder="الأيام" />
+            <input value="${p.badge || ""}" onchange="cfg.packages[${i}].badge=this.value" placeholder="الشارة (الأكثر طلباً)" />
+            <label style="margin:0;"><input type="checkbox" ${p.active !== false ? "checked" : ""} onchange="cfg.packages[${i}].active=this.checked" style="width:auto;" /> مفعّلة</label>
+          </div>
+          <button class="btn btn-glass" onclick="cfg.packages.splice(${i},1);renderPackagesEditor()">🗑️ حذف الباقة</button>
+        </div>`;
+      });
+    }
+    function addPackage() {
+      cfg.packages = cfg.packages || [];
+      cfg.packages.push({ id: "pkg_" + Date.now(), name: "باقة جديدة", days: 30, durCode: "10", priceJod: 7, priceUsd: 10, badge: "", promo: false, active: true });
+      renderPackagesEditor();
+    }
+
+    async function uploadApkFile() {
+      const inp = document.getElementById("apkFileInput");
+      if (!inp.files || !inp.files[0]) return alert("⚠️ اختر ملف .apk أولاً");
+      const fd = new FormData();
+      fd.append("apk", inp.files[0]);
+      fd.append("apkVersion", document.getElementById("aVersion").value);
+      const res = await fetch("/api/admin/upload-apk", { method: "POST", body: fd });
+      const d = await res.json();
+      if (d.ok) showToast("✅ تم رفع APK الجديد وتحديث رابط التحميل!");
+      else alert("❌ " + (d.error || "فشل الرفع"));
+    }
+
+    async function saveAllConfig() {
+      cfg.siteTitle = document.getElementById("cSiteTitle").value;
+      cfg.heroHeadline = document.getElementById("cHeroHeadline").value;
+      cfg.heroDescription = document.getElementById("cHeroDesc").value;
+      cfg.supportWhatsapp = document.getElementById("cWhatsapp").value;
+      cfg.downloaderCode = document.getElementById("aDownloader").value;
+      cfg.apkVersion = document.getElementById("aVersion").value;
+      cfg.firebaseUrl = document.getElementById("pFirebaseUrl").value;
+
+      cfg.offerPopup = {
+        enabled: document.getElementById("oEnabled").checked,
+        title: document.getElementById("oTitle").value,
+        badge: document.getElementById("oBadge").value,
+        text: document.getElementById("oText").value,
+        countdownEnd: document.getElementById("oCountdown").value
+      };
+
+      cfg.payments = {
+        sandboxMode: document.getElementById("pSandbox").checked,
+        cardGatewayUrl: document.getElementById("pCardUrl").value.trim(),
+        cardApiKey: document.getElementById("pCardKey").value.trim(),
+        cryptoGatewayUrl: document.getElementById("pCryptoUrl").value.trim(),
+        cryptoApiKey: document.getElementById("pCryptoKey").value.trim(),
+        whatsappApiUrl: document.getElementById("pWaUrl").value.trim(),
+        whatsappApiToken: document.getElementById("pWaToken").value.trim()
+      };
+
+      const res = await fetch("/api/admin/config", {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(cfg)
+      });
+      const d = await res.json();
+      if (d.ok) showToast("🚀 تم حفظ الإعدادات ومزامنتها مع Firebase!");
+      else alert("❌ " + (d.error || "خطأ في الحفظ"));
+    }
+
+    async function changeAdminPassword() {
+      const currentPassword = document.getElementById("pwCur").value;
+      const newPassword = document.getElementById("pwNew").value;
+      const res = await fetch("/api/admin/change-password", {
+        method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ currentPassword, newPassword })
+      });
+      const d = await res.json();
+      if (d.ok) { showToast("🔒 تم تغيير كلمة المرور بنجاح"); document.getElementById("pwCur").value = ""; document.getElementById("pwNew").value = ""; }
+      else alert("❌ " + (d.error || "فشل التغيير"));
+    }
+
+    loadAdminConfig();
+  </script>
+</body>
+</html>

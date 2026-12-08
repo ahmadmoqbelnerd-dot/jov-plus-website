@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title id="docTitle">JOV+ | منصة البث التلفزيوني والترفيه الأولى</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg: #06060a;
+      --card: #11111a;
+      --card2: #181826;
+      --accent: #e50914;
+      --accent2: #ff2a3c;
+      --green: #10b981;
+      --amber: #f59e0b;
+      --blue: #38bdf8;
+      --text: #f4f4f5;
+      --muted: #a1a1aa;
+      --border: rgba(255,255,255,0.09);
+    }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Cairo', system-ui, sans-serif;
+      background: radial-gradient(circle at 80% 0%, rgba(229,9,20,0.16), var(--bg) 50%);
+      color: var(--text);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* 1. Al Jazeera Style Breaking News Ticker (RTL) */
+    .ticker-bar {
+      background: linear-gradient(90deg, #7f040b, #e50914 20%, #b90710 80%, #7f040b);
+      border-bottom: 1px solid rgba(255,255,255,0.18);
+      height: 42px;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+      position: sticky;
+      top: 0;
+      z-index: 500;
+    }
+    .ticker-label {
+      background: #06060a;
+      color: #ff4d5a;
+      font-weight: 900;
+      font-size: 13px;
+      padding: 0 16px;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+      z-index: 2;
+      border-left: 2px solid rgba(255,255,255,0.2);
+    }
+    .ticker-dot {
+      width: 8px; height: 8px; border-radius: 50%; background: #ff2a3c;
+      animation: pulse 1.2s infinite;
+    }
+    @keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:.4;transform:scale(.8)} }
+    .ticker-viewport { flex: 1; overflow: hidden; white-space: nowrap; position: relative; }
+    .ticker-track {
+      display: inline-flex;
+      gap: 48px;
+      padding-right: 100%;
+      animation: tickerRtl 28s linear infinite;
+      font-weight: 800;
+      font-size: 14px;
+      color: #fff;
+    }
+    .ticker-viewport:hover .ticker-track { animation-play-state: paused; }
+    @keyframes tickerRtl {
+      0% { transform: translateX(-100%); }
+      100% { transform: translateX(100%); }
+    }
+
+    /* Header */
+    .nav {
+      max-width: 1240px; margin: 0 auto; padding: 16px 20px;
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 14px;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: #fff; }
+    .logo {
+      width: 46px; height: 46px; border-radius: 13px;
+      background: linear-gradient(135deg, var(--accent2), #99040c);
+      display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 20px;
+      box-shadow: 0 8px 24px rgba(229,9,20,0.45);
+    }
+    .nav-links { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+    .nav-links a {
+      color: var(--muted); text-decoration: none; font-weight: 800; font-size: 14px;
+      padding: 8px 14px; border-radius: 10px; transition: .15s;
+    }
+    .nav-links a:hover { color: #fff; background: rgba(255,255,255,0.06); }
+
+    .container { max-width: 1240px; margin: 0 auto; padding: 0 20px 60px; display: flex; flex-direction: column; gap: 46px; }
+
+    /* Hero + Slider */
+    .hero {
+      display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 28px; align-items: center;
+      background: var(--card); border: 1px solid var(--border); border-radius: 24px; padding: 32px;
+      box-shadow: 0 24px 60px rgba(0,0,0,0.55);
+    }
+    @media (max-width: 900px) { .hero { grid-template-columns: 1fr; padding: 22px; } }
+    .hero h1 { font-size: clamp(26px, 4vw, 42px); font-weight: 900; line-height: 1.25; margin-bottom: 14px; }
+    .hero p { color: var(--muted); font-size: 16px; line-height: 1.7; margin-bottom: 22px; }
+    .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+
+    .slider-box {
+      position: relative; border-radius: 18px; overflow: hidden; min-height: 290px;
+      background: linear-gradient(135deg, #1b0910, #0d0d16);
+      border: 1px solid rgba(229,9,20,0.35);
+      display: flex; align-items: flex-end;
+    }
+    .slide-item {
+      position: absolute; inset: 0; opacity: 0; transition: opacity .45s ease;
+      display: flex; flex-direction: column; justify-content: flex-end; padding: 24px;
+      background-size: cover; background-position: center;
+    }
+    .slide-item.active { opacity: 1; z-index: 2; }
+    .slide-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(180deg, rgba(6,6,10,0.15) 0%, rgba(6,6,10,0.92) 100%);
+    }
+    .slide-content { position: relative; z-index: 2; }
+    .slide-content h3 { font-size: 22px; font-weight: 900; margin-bottom: 6px; }
+    .slide-content p { font-size: 14px; color: #d4d4d8; margin-bottom: 10px; }
+    .slider-dots { position: absolute; top: 14px; left: 14px; z-index: 4; display: flex; gap: 6px; }
+    .dot-btn {
+      width: 10px; height: 10px; border-radius: 99px; border: none; background: rgba(255,255,255,0.35); cursor: pointer;
+    }
+    .dot-btn.active { width: 26px; background: var(--accent); }
+
+    /* Buttons */
+    .btn {
+      border: none; border-radius: 12px; padding: 12px 20px; font-family: inherit; font-size: 15px; font-weight: 900;
+      cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      text-decoration: none; transition: transform .12s, opacity .15s;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn-red { background: linear-gradient(135deg, var(--accent2), var(--accent)); color: #fff; box-shadow: 0 8px 22px rgba(229,9,20,0.35); }
+    .btn-green { background: linear-gradient(135deg, #10b981, #059669); color: #fff; }
+    .btn-amber { background: linear-gradient(135deg, #f59e0b, #d97706); color: #06060a; }
+    .btn-glass { background: var(--card2); color: #fff; border: 1px solid rgba(255,255,255,0.14); }
+
+    /* Download & Downloader Box */
+    .download-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 20px;
+    }
+    @media (max-width: 800px) { .download-grid { grid-template-columns: 1fr; } }
+    .card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 20px; padding: 24px;
+    }
+    .downloader-code {
+      font-family: monospace; font-size: 36px; font-weight: 900; letter-spacing: 6px;
+      color: #fca5a5; background: #090910; border: 1.5px dashed rgba(229,9,20,0.55);
+      border-radius: 14px; padding: 14px; text-align: center; direction: ltr; margin: 14px 0;
+    }
+
+    /* Packages */
+    .section-title { font-size: 26px; font-weight: 900; margin-bottom: 6px; }
+    .section-sub { color: var(--muted); font-size: 14.5px; margin-bottom: 20px; }
+    .packages-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(215px, 1fr)); gap: 16px;
+    }
+    .pkg-card {
+      background: var(--card); border: 1.5px solid var(--border); border-radius: 20px; padding: 22px;
+      display: flex; flex-direction: column; gap: 10px; position: relative; transition: .18s; cursor: pointer;
+    }
+    .pkg-card:hover, .pkg-card.selected { border-color: var(--accent); transform: translateY(-3px); box-shadow: 0 14px 32px rgba(229,9,20,0.22); }
+    .pkg-badge {
+      position: absolute; top: 14px; left: 14px; background: var(--accent); color: #fff;
+      font-size: 11px; font-weight: 900; padding: 3px 10px; border-radius: 99px;
+    }
+    .pkg-price { font-size: 30px; font-weight: 900; color: #fff; }
+    .pkg-price span { font-size: 14px; color: var(--muted); font-weight: 700; }
+
+    /* TV Portal + Status Checker */
+    .portal-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 22px; }
+    @media (max-width: 900px) { .portal-grid { grid-template-columns: 1fr; } }
+    label { display: block; font-size: 13.5px; font-weight: 800; color: #d4d4d8; margin-bottom: 6px; }
+    input, select {
+      width: 100%; background: #090910; border: 1.5px solid rgba(255,255,255,0.14);
+      color: #fff; border-radius: 12px; padding: 12px 14px; font-family: inherit; font-size: 15px; font-weight: 700;
+      outline: none; margin-bottom: 14px;
+    }
+    input:focus, select:focus { border-color: var(--accent); }
+    .tv-id-input { font-family: monospace; font-size: 22px; letter-spacing: 6px; text-align: center; direction: ltr; }
+    .result-box {
+      margin-top: 14px; padding: 16px; border-radius: 14px; display: none;
+      background: rgba(16,185,129,0.14); border: 1.5px solid var(--green);
+    }
+    .result-box.show { display: block; }
+    .pin-show { font-family: monospace; font-size: 32px; font-weight: 900; letter-spacing: 6px; color: #fff; direction: ltr; text-align: center; margin: 10px 0; }
+
+    /* FAQ */
+    .faq-item { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 16px 20px; margin-bottom: 10px; }
+    .faq-item h4 { font-size: 16px; font-weight: 900; margin-bottom: 6px; color: #fca5a5; }
+    .faq-item p { font-size: 14px; color: var(--muted); }
+
+    /* Floating Offer Toast/Popup */
+    .offer-popup {
+      position: fixed; bottom: 22px; right: 22px; z-index: 600; width: min(360px, calc(100vw - 32px));
+      background: linear-gradient(135deg, #1b0a10, #11111a); border: 2px solid var(--accent);
+      border-radius: 20px; padding: 18px; box-shadow: 0 20px 50px rgba(0,0,0,0.85);
+      display: none;
+    }
+    .offer-popup.show { display: block; }
+    .offer-close {
+      position: absolute; top: 10px; left: 12px; background: none; border: none; color: #a1a1aa; font-size: 18px; cursor: pointer;
+    }
+    footer {
+      border-top: 1px solid var(--border); padding: 24px 20px; text-align: center; color: var(--muted); font-size: 13.5px;
+    }
+  </style>
+</head>
+<body>
+  <!-- Al Jazeera Style Breaking News Ticker -->
+  <div class="ticker-bar">
+    <div class="ticker-label"><span class="ticker-dot"></span> أخبار JOV+</div>
+    <div class="ticker-viewport">
+      <div class="ticker-track" id="newsTickerTrack">جاري تحميل آخر الأخبار والعروض...</div>
+    </div>
+  </div>
+
+  <nav class="nav">
+    <a class="brand" href="/">
+      <div class="logo">J+</div>
+      <div>
+        <div style="font-weight:900;font-size:20px;">JOV+</div>
+        <div style="font-size:12px;color:var(--muted);">منصة الترفيه والبث السحابي</div>
+      </div>
+    </a>
+    <div class="nav-links">
+      <a href="#download">تحميل التطبيق</a>
+      <a href="#packages">الباقات والأسعار</a>
+      <a href="#portal">تفعيل التلفزيون</a>
+      <a href="#status">فحص الاشتراك</a>
+      <a href="/admin" style="color:#fca5a5;">لوحة الإدارة</a>
+    </div>
+  </nav>
+
+  <main class="container">
+    <!-- Hero + Dynamic Slider -->
+    <section class="hero">
+      <div>
+        <h1 id="heroHeadline">عالم الترفيه والرياضة بدقة 4K بين يديك</h1>
+        <p id="heroDescription">شاهد آلاف القنوات المباشرة، الأفلام، المسلسلات، وأقوى البطولات العالمية بدون تقطيع.</p>
+        <div class="hero-actions">
+          <a href="#portal" class="btn btn-red">⚡ فعّل شاشتك الآن</a>
+          <a href="#download" class="btn btn-glass">📥 تحميل تطبيق JOV+</a>
+          <a id="waHeroBtn" href="https://wa.me/962775562006" target="_blank" class="btn btn-green">💬 تواصل واتساب</a>
+        </div>
+      </div>
+      <div class="slider-box" id="heroSlider">
+        <div class="slider-dots" id="sliderDots"></div>
+      </div>
+    </section>
+
+    <!-- Download & Downloader Box -->
+    <section id="download">
+      <h2 class="section-title">📥 تحميل تطبيق JOV+ للشاشات والهواتف</h2>
+      <p class="section-sub">ثبّت التطبيق مباشرة عبر كود Downloader على شاشات Android TV أو نزّل ملف APK مباشرة.</p>
+      <div class="download-grid">
+        <div class="card">
+          <h3>📺 التثبيت السريع عبر تطبيق Downloader</h3>
+          <p style="color:var(--muted);font-size:14px;margin-top:6px;">افتح تطبيق Downloader على شاشة التلفزيون وأدخل الكود التالي:</p>
+          <div class="downloader-code" id="downloaderCodeBox">784512</div>
+          <button class="btn btn-glass" style="width:100%;" onclick="copyDownloaderCode()">📋 نسخ كود Downloader</button>
+        </div>
+        <div class="card" style="display:flex;flex-direction:column;justify-content:space-between;">
+          <div>
+            <h3>📱 تحميل ملف APK المباشر</h3>
+            <p style="color:var(--muted);font-size:14px;margin-top:6px;">متوافق مع Android TV، شاشات السيارات، وهواتف وأجهزة Android.</p>
+            <div style="margin:14px 0;font-weight:800;color:#34d399;">الإصدار الحالي: v<span id="apkVersionText">21.0</span></div>
+          </div>
+          <a id="apkDownloadBtn" href="/downloads/JOV_PLUS_LATEST.apk" class="btn btn-red" style="width:100%;" download>⬇️ تحميل JOV_PLUS_LATEST.apk</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Dynamic Packages -->
+    <section id="packages">
+      <h2 class="section-title">💎 الباقات والأسعار</h2>
+      <p class="section-sub">اختر الباقة المناسبة وسيتم تفعيل شاشتك تلقائياً خلال ثوانٍ بعد الدفع.</p>
+      <div class="packages-grid" id="packagesGrid"></div>
+    </section>
+
+    <!-- Integrated TV Portal + Device Status Checker -->
+    <section id="portal" class="portal-grid">
+      <div class="card">
+        <h2 style="margin-bottom:8px;">🔑 بوابة تفعيل التلفزيون الفورية</h2>
+        <p style="color:var(--muted);font-size:14px;margin-bottom:18px;">أدخل رقم التلفزيون المكون من 5 أرقام (بدون JOV) الظاهر على شاشة التطبيق.</p>
+
+        <label>رقم التلفزيون (5 أرقام فقط)</label>
+        <input id="inpTvId" class="tv-id-input" type="text" maxlength="5" inputmode="numeric" placeholder="47281" />
+
+        <label>اختر الباقة</label>
+        <select id="selPackage"></select>
+
+        <label>رقم الواتساب (لإرسال نسخة من الفاتورة والكود)</label>
+        <input id="inpPhone" type="tel" placeholder="96279xxxxxxx" />
+
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+          <button class="btn btn-red" onclick="startPayment('card')">💳 الدفع بالبطاقة (Visa / Mastercard)</button>
+          <button class="btn btn-amber" onclick="startPayment('crypto')">🪙 الدفع بالعملات الرقمية (USDT / Crypto)</button>
+        </div>
+
+        <div id="paymentResult" class="result-box">
+          <div style="font-weight:900;color:#34d399;font-size:17px;">✅ تم الدفع والتفعيل السحابي بنجاح!</div>
+          <div style="font-size:13.5px;color:#d4d4d8;margin-top:4px;" id="payResMeta"></div>
+          <div class="pin-show" id="payResPin">------</div>
+          <div style="font-size:12.5px;color:#a1a1aa;text-align:center;">سيفتح التطبيق على شاشتك تلقائياً خلال ثوانٍ، أو أدخل الكود أعلاه.</div>
+          <a id="payResWa" href="#" target="_blank" class="btn btn-green" style="width:100%;margin-top:12px;">💬 إرسال التأكيد عبر واتساب</a>
+        </div>
+      </div>
+
+      <div class="card" id="status">
+        <h2 style="margin-bottom:8px;">📡 فحص حالة الاشتراك</h2>
+        <p style="color:var(--muted);font-size:14px;margin-bottom:18px;">تحقق من الأيام المتبقية أو حالة جهازك عبر السحابة مباشرة.</p>
+
+        <label>رقم التلفزيون (5 أرقام)</label>
+        <input id="inpCheckTvId" class="tv-id-input" type="text" maxlength="5" inputmode="numeric" placeholder="47281" />
+        <button class="btn btn-glass" style="width:100%;" onclick="checkDeviceStatus()">🔍 فحص حالة الجهاز الآن</button>
+
+        <div id="statusResult" class="result-box" style="border-color:var(--blue);background:rgba(56,189,248,0.1);"></div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faqSection">
+      <h2 class="section-title">❓ الأسئلة الشائعة</h2>
+      <div id="faqList" style="margin-top:14px;"></div>
+    </section>
+  </main>
+
+  <!-- Floating Special Offer Popup -->
+  <div id="offerPopup" class="offer-popup">
+    <button class="offer-close" onclick="document.getElementById('offerPopup').classList.remove('show')">✕</button>
+    <div id="offerBadge" style="display:inline-block;background:var(--accent);color:#fff;font-size:11.5px;font-weight:900;padding:3px 10px;border-radius:99px;margin-bottom:8px;"></div>
+    <h3 id="offerTitle" style="font-size:18px;font-weight:900;margin-bottom:6px;"></h3>
+    <p id="offerText" style="font-size:13.5px;color:#d4d4d8;margin-bottom:10px;"></p>
+    <div id="offerCountdown" style="font-family:monospace;font-size:13px;color:#fbbf24;margin-bottom:10px;"></div>
+    <a href="#portal" class="btn btn-red" style="width:100%;padding:9px;" onclick="document.getElementById('offerPopup').classList.remove('show')">استفد من العرض الآن</a>
+  </div>
+
+  <footer>© 2026 JOV+ — جميع الحقوق محفوظة</footer>
+
+  <script>
+    let siteCfg = null;
+    let slideIdx = 0;
+    let slideTimer = null;
+
+    async function loadSiteConfig() {
+      const res = await fetch("/api/site-config");
+      const data = await res.json();
+      if (!data.ok) return;
+      siteCfg = data.config;
+
+      document.title = siteCfg.siteTitle || "JOV+";
+      document.getElementById("heroHeadline").textContent = siteCfg.heroHeadline || "";
+      document.getElementById("heroDescription").textContent = siteCfg.heroDescription || "";
+      document.getElementById("downloaderCodeBox").textContent = siteCfg.downloaderCode || "784512";
+      document.getElementById("apkVersionText").textContent = siteCfg.apkVersion || "21.0";
+      document.getElementById("apkDownloadBtn").href = siteCfg.apkDownloadUrl || "/downloads/JOV_PLUS_LATEST.apk";
+      document.getElementById("waHeroBtn").href = `https://wa.me/${siteCfg.supportWhatsapp || "962775562006"}`;
+
+      // News Ticker
+      const activeNews = (siteCfg.newsTicker || []).filter(n => n.active !== false);
+      const track = document.getElementById("newsTickerTrack");
+      track.innerHTML = activeNews.length
+        ? activeNews.map(n => `<span>${n.text}</span>`).join(`<span style="color:#ffd1d6;">•</span>`)
+        : `<span>أهلاً بكم في منصة JOV+ للبث المباشر والترفيه</span>`;
+
+      // Slider
+      renderSlider(siteCfg.slides || []);
+
+      // Packages
+      renderPackages(siteCfg.packages || []);
+
+      // FAQ
+      const faqList = document.getElementById("faqList");
+      faqList.innerHTML = (siteCfg.faq || []).map(f => `
+        <div class="faq-item"><h4>${f.q}</h4><p>${f.a}</p></div>
+      `).join("");
+
+      // Offer Popup
+      const op = siteCfg.offerPopup || {};
+      if (op.enabled) {
+        document.getElementById("offerBadge").textContent = op.badge || "عرض خاص";
+        document.getElementById("offerTitle").textContent = op.title || "";
+        document.getElementById("offerText").textContent = op.text || "";
+        document.getElementById("offerPopup").classList.add("show");
+        if (op.countdownEnd) {
+          updateCountdown(op.countdownEnd);
+          setInterval(() => updateCountdown(op.countdownEnd), 1000);
+        }
+      }
+    }
+
+    function updateCountdown(endStr) {
+      const diff = new Date(endStr).getTime() - Date.now();
+      const el = document.getElementById("offerCountdown");
+      if (isNaN(diff) || diff <= 0) { el.textContent = ""; return; }
+      const h = Math.floor(diff / 3600000);
+      const m = Math.floor((diff % 3600000) / 60000);
+      const s = Math.floor((diff % 60000) / 1000);
+      el.textContent = `⏳ ينتهي العرض خلال: ${h}س ${m}د ${s}ث`;
+    }
+
+    function renderSlider(slides) {
+      const box = document.getElementById("heroSlider");
+      const dots = document.getElementById("sliderDots");
+      box.querySelectorAll(".slide-item").forEach(e => e.remove());
+      dots.innerHTML = "";
+      if (!slides.length) return;
+      slides.forEach((s, i) => {
+        const div = document.createElement("div");
+        div.className = "slide-item" + (i === 0 ? " active" : "");
+        if (s.imageUrl) div.style.backgroundImage = `url('${s.imageUrl}')`;
+        div.innerHTML = `
+          <div class="slide-overlay"></div>
+          <div class="slide-content">
+            <h3>${s.title || ""}</h3>
+            <p>${s.subtitle || ""}</p>
+            ${s.ctaText ? `<a href="#portal" class="btn btn-red" style="padding:8px 16px;font-size:13px;">${s.ctaText}</a>` : ""}
+          </div>`;
+        box.appendChild(div);
+        const dot = document.createElement("button");
+        dot.className = "dot-btn" + (i === 0 ? " active" : "");
+        dot.onclick = () => showSlide(i);
+        dots.appendChild(dot);
+      });
+      clearInterval(slideTimer);
+      if (slides.length > 1) {
+        slideTimer = setInterval(() => showSlide((slideIdx + 1) % slides.length), 4500);
+      }
+    }
+
+    function showSlide(i) {
+      const items = document.querySelectorAll(".slide-item");
+      const dots = document.querySelectorAll(".dot-btn");
+      items.forEach((el, idx) => el.classList.toggle("active", idx === i));
+      dots.forEach((el, idx) => el.classList.toggle("active", idx === i));
+      slideIdx = i;
+    }
+
+    function renderPackages(pkgs) {
+      const grid = document.getElementById("packagesGrid");
+      const sel = document.getElementById("selPackage");
+      grid.innerHTML = "";
+      sel.innerHTML = "";
+      pkgs.forEach((p, idx) => {
+        const card = document.createElement("div");
+        card.className = "pkg-card" + (idx === 0 ? " selected" : "");
+        card.innerHTML = `
+          ${p.badge ? `<span class="pkg-badge">${p.badge}</span>` : ""}
+          <div style="font-size:18px;font-weight:900;">${p.name}</div>
+          <div class="pkg-price">${p.priceJod} <span>د.أ (${p.priceUsd}$)</span></div>
+          <div style="font-size:13px;color:var(--muted);">المدة: ${p.days} يوم • تفعيل سحابي فوري</div>
+          <button class="btn btn-glass" style="margin-top:auto;">اختر الباقة</button>`;
+        card.onclick = () => {
+          document.querySelectorAll(".pkg-card").forEach(c => c.classList.remove("selected"));
+          card.classList.add("selected");
+          sel.value = p.id;
+          document.getElementById("portal").scrollIntoView({ behavior: "smooth" });
+        };
+        grid.appendChild(card);
+
+        const opt = document.createElement("option");
+        opt.value = p.id;
+        opt.textContent = `${p.name} — ${p.priceJod} د.أ (${p.priceUsd}$) • ${p.days} يوم`;
+        sel.appendChild(opt);
+      });
+    }
+
+    function copyDownloaderCode() {
+      const code = document.getElementById("downloaderCodeBox").textContent.trim();
+      navigator.clipboard.writeText(code).then(() => alert("✅ تم نسخ كود Downloader: " + code));
+    }
+
+    async function startPayment(method) {
+      const tvId = document.getElementById("inpTvId").value.replace(/\D/g, "");
+      const packageId = document.getElementById("selPackage").value;
+      const phone = document.getElementById("inpPhone").value.trim();
+      if (!/^\d{5}$/.test(tvId)) {
+        return alert("⚠️ أدخل رقم تلفزيون صحيح مكون من 5 أرقام فقط (بدون JOV).");
+      }
+      const chk = await fetch("/api/create-checkout", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ tvId, packageId, method })
+      });
+      const chkData = await chk.json();
+      if (!chkData.ok) return alert("❌ " + (chkData.error || "تعذر بدء الدفع"));
+
+      if (chkData.mode === "live" && chkData.redirectUrl) {
+        window.location.href = chkData.redirectUrl;
+        return;
+      }
+
+      // Sandbox Mode instant activation
+      const sim = await fetch("/api/simulate-payment", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ tvId, packageId, phone, method })
+      });
+      const res = await sim.json();
+      if (!res.ok) return alert("❌ " + (res.error || "فشل التفعيل"));
+
+      const box = document.getElementById("paymentResult");
+      document.getElementById("payResMeta").textContent = `رقم الطلب: ${res.seq} • التلفزيون: ${res.tvId} • الباقة: ${res.planName} • صالح حتى ${res.expiryDate}`;
+      document.getElementById("payResPin").textContent = res.secretCode;
+      document.getElementById("payResWa").href = res.whatsappUrl;
+      box.classList.add("show");
+    }
+
+    async function checkDeviceStatus() {
+      const tvId = document.getElementById("inpCheckTvId").value.replace(/\D/g, "");
+      if (!/^\d{5}$/.test(tvId)) return alert("⚠️ أدخل 5 أرقام فقط.");
+      const res = await fetch(`/api/device-status/${tvId}`);
+      const d = await res.json();
+      const box = document.getElementById("statusResult");
+      box.classList.add("show");
+      if (!d.ok) {
+        box.textContent = "❌ " + (d.error || "خطأ");
+        return;
+      }
+      const stMap = { active: "✅ فعّال", expired: "⌛ منتهي", banned: "🚫 موقوف", deleted: "🗑️ محذوف", inactive: "⚪ غير مفعّل" };
+      box.innerHTML = `
+        <div style="font-weight:900;font-size:16px;">الحالة: ${stMap[d.status] || d.status}</div>
+        <div style="font-size:14px;margin-top:6px;">رقم الجهاز: <b>${d.tvId}</b></div>
+        ${d.plan ? `<div style="font-size:14px;">الباقة: <b>${d.plan}</b></div>` : ""}
+        <div style="font-size:14px;">الأيام المتبقية: <b>${d.remainingDays || 0} يوم</b></div>
+        ${d.expiryDate ? `<div style="font-size:13px;color:#a1a1aa;">تاريخ الانتهاء: ${d.expiryDate}</div>` : ""}
+      `;
+    }
+
+    loadSiteConfig();
+  </script>
+</body>
+</html>

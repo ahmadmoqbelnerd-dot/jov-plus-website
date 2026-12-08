@@ -1,0 +1,128 @@
+{
+  "adminPasswordHash": "",
+  "adminPasswordPlain": "JovAdmin2026",
+  "siteTitle": "JOV+ | منصة البث التلفزيوني والترفيه الأولى",
+  "heroHeadline": "عالم الترفيه والرياضة بدقة 4K بين يديك",
+  "heroDescription": "شاهد آلاف القنوات المباشرة، الأفلام، المسلسلات، وأقوى البطولات العالمية بدون تقطيع على شاشات Android TV والسيارات والهواتف.",
+  "supportWhatsapp": "962775562006",
+  "downloaderCode": "784512",
+  "apkVersion": "21.0",
+  "apkDownloadUrl": "/downloads/JOV_PLUS_LATEST.apk",
+  "firebaseUrl": "https://jov-plus-7108e-default-rtdb.firebaseio.com",
+  "newsTicker": [
+    {
+      "id": "1",
+      "text": "🔥 عرض خاص: اشترك الآن في باقة السنة واحصل على تفعيل فوري تلقائي على شاشتك!",
+      "active": true
+    },
+    {
+      "id": "2",
+      "text": "⚽ تغطية حصرية ومباشرة لأقوى البطولات والدوريات العالمية بجودة 4K بدون تقطيع",
+      "active": true
+    },
+    {
+      "id": "3",
+      "text": "📱 حمّل تطبيق JOV+ v21 الآن عبر Downloader أو مباشرة من الموقع",
+      "active": true
+    }
+  ],
+  "slides": [
+    {
+      "id": "1",
+      "title": "بث رياضي مباشر 4K",
+      "subtitle": "جميع البطولات العالمية في مكان واحد بدون تقطيع",
+      "imageUrl": "",
+      "ctaText": "اشترك الآن"
+    },
+    {
+      "id": "2",
+      "title": "مكتبة أفلام ومسلسلات متجددة يومياً",
+      "subtitle": "أحدث الإنتاجات العربية والعالمية بجودة سينمائية",
+      "imageUrl": "",
+      "ctaText": "جرّب مجاناً 24 ساعة"
+    }
+  ],
+  "offerPopup": {
+    "enabled": false,
+    "title": "عرض لفترة محدودة!",
+    "text": "خصم خاص على باقة السنة الكاملة مع تفعيل فوري على شاشتك",
+    "badge": "وفر 30%",
+    "countdownEnd": ""
+  },
+  "packages": [
+    {
+      "id": "trial24",
+      "name": "تجربة مجانية 24 ساعة",
+      "days": 1,
+      "durCode": "01",
+      "priceJod": 0,
+      "priceUsd": 0,
+      "badge": "مجاني",
+      "promo": false,
+      "active": true
+    },
+    {
+      "id": "m1",
+      "name": "باقة شهر واحد",
+      "days": 30,
+      "durCode": "10",
+      "priceJod": 7,
+      "priceUsd": 10,
+      "badge": "",
+      "promo": false,
+      "active": true
+    },
+    {
+      "id": "m3",
+      "name": "باقة 3 أشهر",
+      "days": 90,
+      "durCode": "30",
+      "priceJod": 12,
+      "priceUsd": 17,
+      "badge": "توفير",
+      "promo": false,
+      "active": true
+    },
+    {
+      "id": "m6",
+      "name": "باقة 6 أشهر",
+      "days": 180,
+      "durCode": "40",
+      "priceJod": 19,
+      "priceUsd": 27,
+      "badge": "الأكثر طلباً",
+      "promo": true,
+      "active": true
+    },
+    {
+      "id": "y1",
+      "name": "باقة سنة كاملة",
+      "days": 365,
+      "durCode": "49",
+      "priceJod": 30,
+      "priceUsd": 42,
+      "badge": "أفضل قيمة",
+      "promo": true,
+      "active": true
+    }
+  ],
+  "faq": [
+    {
+      "q": "كيف أحصل على رقم التلفزيون المكون من 5 أرقام؟",
+      "a": "افتح تطبيق JOV+ على شاشتك وستظهر لك شاشة التفعيل وبداخلها رقم الجهاز المكون من 5 أرقام."
+    },
+    {
+      "q": "متى يتم التفعيل بعد الدفع؟",
+      "a": "يتم التفعيل تلقائياً خلال ثوانٍ عبر السحابة ويفتح التطبيق مباشرة بدون الحاجة لإدخال الكود يدوياً."
+    }
+  ],
+  "payments": {
+    "sandboxMode": true,
+    "cardGatewayUrl": "",
+    "cardApiKey": "",
+    "cryptoGatewayUrl": "",
+    "cryptoApiKey": "",
+    "whatsappApiUrl": "",
+    "whatsappApiToken": ""
+  }
+}
