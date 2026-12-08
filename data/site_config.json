@@ -31,15 +31,22 @@
       "id": "1",
       "title": "بث رياضي مباشر 4K",
       "subtitle": "جميع البطولات العالمية في مكان واحد بدون تقطيع",
-      "imageUrl": "",
+      "imageUrl": "/images/hero_sports_4k.jpg",
       "ctaText": "اشترك الآن"
     },
     {
       "id": "2",
       "title": "مكتبة أفلام ومسلسلات متجددة يومياً",
       "subtitle": "أحدث الإنتاجات العربية والعالمية بجودة سينمائية",
-      "imageUrl": "",
+      "imageUrl": "/images/hero_cinema_movies.jpg",
       "ctaText": "جرّب مجاناً 24 ساعة"
+    },
+    {
+      "id": "3",
+      "title": "تطبيق JOV+ على التلفاز والسيارة والهاتف",
+      "subtitle": "تجربة مشاهدة موحدة وسريعة مع تفعيل سحابي تلقائي",
+      "imageUrl": "/images/app_showcase_devices.jpg",
+      "ctaText": "حمّل التطبيق"
     }
   ],
   "offerPopup": {

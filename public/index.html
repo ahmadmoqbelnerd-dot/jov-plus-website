@@ -3,174 +3,222 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="dark" />
   <title id="docTitle">JOV+ | منصة البث التلفزيوني والترفيه الأولى</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;800;900&display=swap" rel="stylesheet" />
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     :root {
+      color-scheme: dark;
       --bg: #06060a;
-      --card: #11111a;
-      --card2: #181826;
+      --card: #0e0e16;
+      --card2: #151521;
       --accent: #e50914;
       --accent2: #ff2a3c;
       --green: #10b981;
       --amber: #f59e0b;
       --blue: #38bdf8;
-      --text: #f4f4f5;
-      --muted: #a1a1aa;
+      --text: #f8fafc;
+      --muted: #9ca3af;
       --border: rgba(255,255,255,0.09);
     }
-    html { scroll-behavior: smooth; }
+    html { scroll-behavior: smooth; background-color: #06060a; }
     body {
       font-family: 'Cairo', system-ui, sans-serif;
-      background: radial-gradient(circle at 80% 0%, rgba(229,9,20,0.16), var(--bg) 50%);
+      background-color: #06060a;
+      background-image:
+        radial-gradient(ellipse 75% 42% at 50% -6%, rgba(229,9,20,0.20), transparent 72%),
+        radial-gradient(circle at 15% 40%, rgba(229,9,20,0.06), transparent 45%);
       color: var(--text);
       min-height: 100vh;
       overflow-x: hidden;
     }
 
-    /* 1. Al Jazeera Style Breaking News Ticker (RTL) */
+    /* 1. Al Jazeera Style Breaking News Ticker (RTL, immediately visible) */
     .ticker-bar {
-      background: linear-gradient(90deg, #7f040b, #e50914 20%, #b90710 80%, #7f040b);
-      border-bottom: 1px solid rgba(255,255,255,0.18);
-      height: 42px;
+      background: linear-gradient(90deg, #690309, #c80812 25%, #e50914 50%, #c80812 75%, #690309);
+      border-bottom: 1px solid rgba(255,255,255,0.16);
+      height: 44px;
       display: flex;
       align-items: center;
       overflow: hidden;
       position: sticky;
       top: 0;
       z-index: 500;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.65);
     }
     .ticker-label {
       background: #06060a;
       color: #ff4d5a;
       font-weight: 900;
       font-size: 13px;
-      padding: 0 16px;
+      padding: 0 18px;
       height: 100%;
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 7px;
       white-space: nowrap;
-      z-index: 2;
-      border-left: 2px solid rgba(255,255,255,0.2);
+      z-index: 3;
+      border-left: 2px solid rgba(255,255,255,0.18);
     }
     .ticker-dot {
       width: 8px; height: 8px; border-radius: 50%; background: #ff2a3c;
+      box-shadow: 0 0 10px #ff2a3c;
       animation: pulse 1.2s infinite;
     }
-    @keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:.4;transform:scale(.8)} }
+    @keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:.45;transform:scale(.8)} }
     .ticker-viewport { flex: 1; overflow: hidden; white-space: nowrap; position: relative; }
     .ticker-track {
       display: inline-flex;
-      gap: 48px;
-      padding-right: 100%;
-      animation: tickerRtl 28s linear infinite;
+      align-items: center;
+      gap: 44px;
+      animation: tickerRtl 34s linear infinite;
       font-weight: 800;
       font-size: 14px;
-      color: #fff;
+      color: #ffffff;
+      will-change: transform;
     }
     .ticker-viewport:hover .ticker-track { animation-play-state: paused; }
     @keyframes tickerRtl {
-      0% { transform: translateX(-100%); }
-      100% { transform: translateX(100%); }
+      0% { transform: translateX(0); }
+      100% { transform: translateX(50%); }
     }
 
-    /* Header */
+    /* Sticky Dark Glass Header */
+    .nav-wrap {
+      background: rgba(6,6,10,0.88);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 44px;
+      z-index: 450;
+    }
     .nav {
-      max-width: 1240px; margin: 0 auto; padding: 16px 20px;
+      max-width: 1240px; margin: 0 auto; padding: 12px 20px;
       display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 14px;
     }
     .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: #fff; }
     .logo {
-      width: 46px; height: 46px; border-radius: 13px;
-      background: linear-gradient(135deg, var(--accent2), #99040c);
-      display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 20px;
+      width: 44px; height: 44px; border-radius: 12px;
+      background: linear-gradient(135deg, var(--accent2), #8f040b);
+      display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 19px;
       box-shadow: 0 8px 24px rgba(229,9,20,0.45);
     }
-    .nav-links { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+    .nav-links { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
     .nav-links a {
-      color: var(--muted); text-decoration: none; font-weight: 800; font-size: 14px;
+      color: #d1d5db; text-decoration: none; font-weight: 800; font-size: 14px;
       padding: 8px 14px; border-radius: 10px; transition: .15s;
     }
-    .nav-links a:hover { color: #fff; background: rgba(255,255,255,0.06); }
+    .nav-links a:hover { color: #fff; background: rgba(255,255,255,0.08); }
 
-    .container { max-width: 1240px; margin: 0 auto; padding: 0 20px 60px; display: flex; flex-direction: column; gap: 46px; }
+    .container { max-width: 1240px; margin: 26px auto 0; padding: 0 20px 64px; display: flex; flex-direction: column; gap: 48px; }
 
-    /* Hero + Slider */
+    /* Hero + Cinematic Slider */
     .hero {
-      display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 28px; align-items: center;
-      background: var(--card); border: 1px solid var(--border); border-radius: 24px; padding: 32px;
-      box-shadow: 0 24px 60px rgba(0,0,0,0.55);
+      display: grid; grid-template-columns: 1fr 1.12fr; gap: 28px; align-items: center;
+      background: linear-gradient(145deg, #0f0f18, #08080e);
+      border: 1px solid rgba(255,255,255,0.10); border-radius: 24px; padding: 30px;
+      box-shadow: 0 28px 70px rgba(0,0,0,0.75);
     }
-    @media (max-width: 900px) { .hero { grid-template-columns: 1fr; padding: 22px; } }
-    .hero h1 { font-size: clamp(26px, 4vw, 42px); font-weight: 900; line-height: 1.25; margin-bottom: 14px; }
-    .hero p { color: var(--muted); font-size: 16px; line-height: 1.7; margin-bottom: 22px; }
-    .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+    @media (max-width: 960px) { .hero { grid-template-columns: 1fr; padding: 20px; } }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(229,9,20,0.14); border: 1px solid rgba(229,9,20,0.4);
+      color: #fca5a5; font-size: 12.5px; font-weight: 900; padding: 5px 13px; border-radius: 99px; margin-bottom: 14px;
+    }
+    .hero h1 { font-size: clamp(26px, 3.8vw, 42px); font-weight: 900; line-height: 1.25; margin-bottom: 14px; color: #fff; }
+    .hero p { color: #b4bac4; font-size: 15.5px; line-height: 1.75; margin-bottom: 22px; }
+    .hero-actions { display: flex; gap: 11px; flex-wrap: wrap; }
 
     .slider-box {
-      position: relative; border-radius: 18px; overflow: hidden; min-height: 290px;
-      background: linear-gradient(135deg, #1b0910, #0d0d16);
-      border: 1px solid rgba(229,9,20,0.35);
-      display: flex; align-items: flex-end;
+      position: relative; border-radius: 18px; overflow: hidden; min-height: 360px; aspect-ratio: 16 / 9;
+      background: #090910;
+      border: 1.5px solid rgba(229,9,20,0.42);
+      box-shadow: 0 20px 48px rgba(0,0,0,0.75);
     }
     .slide-item {
-      position: absolute; inset: 0; opacity: 0; transition: opacity .45s ease;
+      position: absolute; inset: 0; opacity: 0; transition: opacity .5s ease;
       display: flex; flex-direction: column; justify-content: flex-end; padding: 24px;
       background-size: cover; background-position: center;
     }
     .slide-item.active { opacity: 1; z-index: 2; }
     .slide-overlay {
       position: absolute; inset: 0;
-      background: linear-gradient(180deg, rgba(6,6,10,0.15) 0%, rgba(6,6,10,0.92) 100%);
+      background: linear-gradient(180deg, rgba(6,6,10,0.12) 0%, rgba(6,6,10,0.55) 55%, rgba(6,6,10,0.95) 100%);
     }
     .slide-content { position: relative; z-index: 2; }
-    .slide-content h3 { font-size: 22px; font-weight: 900; margin-bottom: 6px; }
-    .slide-content p { font-size: 14px; color: #d4d4d8; margin-bottom: 10px; }
+    .slide-content h3 { font-size: 22px; font-weight: 900; margin-bottom: 5px; color: #fff; text-shadow: 0 2px 10px rgba(0,0,0,0.9); }
+    .slide-content p { font-size: 14px; color: #e5e7eb; margin-bottom: 12px; }
     .slider-dots { position: absolute; top: 14px; left: 14px; z-index: 4; display: flex; gap: 6px; }
     .dot-btn {
-      width: 10px; height: 10px; border-radius: 99px; border: none; background: rgba(255,255,255,0.35); cursor: pointer;
+      width: 10px; height: 10px; border-radius: 99px; border: none; background: rgba(255,255,255,0.4); cursor: pointer; transition: .2s;
     }
-    .dot-btn.active { width: 26px; background: var(--accent); }
+    .dot-btn.active { width: 28px; background: var(--accent); box-shadow: 0 0 10px rgba(229,9,20,0.8); }
+    .slider-nav {
+      position: absolute; top: 50%; transform: translateY(-50%); z-index: 4;
+      width: 36px; height: 36px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.22);
+      background: rgba(6,6,10,0.72); color: #fff; font-weight: 900; cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .slider-prev { right: 12px; }
+    .slider-next { left: 12px; }
 
     /* Buttons */
     .btn {
-      border: none; border-radius: 12px; padding: 12px 20px; font-family: inherit; font-size: 15px; font-weight: 900;
+      border: none; border-radius: 12px; padding: 12px 20px; font-family: inherit; font-size: 14.5px; font-weight: 900;
       cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 8px;
       text-decoration: none; transition: transform .12s, opacity .15s;
     }
     .btn:active { transform: scale(0.97); }
-    .btn-red { background: linear-gradient(135deg, var(--accent2), var(--accent)); color: #fff; box-shadow: 0 8px 22px rgba(229,9,20,0.35); }
+    .btn-red { background: linear-gradient(135deg, var(--accent2), var(--accent)); color: #fff; box-shadow: 0 8px 24px rgba(229,9,20,0.38); }
     .btn-green { background: linear-gradient(135deg, #10b981, #059669); color: #fff; }
     .btn-amber { background: linear-gradient(135deg, #f59e0b, #d97706); color: #06060a; }
-    .btn-glass { background: var(--card2); color: #fff; border: 1px solid rgba(255,255,255,0.14); }
+    .btn-glass { background: var(--card2); color: #fff; border: 1px solid rgba(255,255,255,0.16); }
+
+    /* App Showcase (TV + Car + Mobile) */
+    .showcase-card {
+      background: linear-gradient(145deg, #10101a, #090910);
+      border: 1px solid rgba(229,9,20,0.28); border-radius: 24px; padding: 28px;
+      display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 26px; align-items: center;
+      box-shadow: 0 20px 55px rgba(0,0,0,0.65);
+    }
+    @media (max-width: 900px) { .showcase-card { grid-template-columns: 1fr; padding: 20px; } }
+    .showcase-img {
+      width: 100%; border-radius: 16px; border: 1px solid rgba(255,255,255,0.12);
+      box-shadow: 0 18px 40px rgba(0,0,0,0.8); display: block;
+    }
+    .feat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 16px; }
+    @media (max-width: 560px) { .feat-grid { grid-template-columns: 1fr; } }
+    .feat-pill {
+      background: var(--card2); border: 1px solid var(--border); border-radius: 14px; padding: 13px 14px;
+      font-size: 13.5px; font-weight: 800; color: #f3f4f6;
+    }
+    .feat-pill span { display: block; font-size: 12px; color: var(--muted); font-weight: 600; margin-top: 2px; }
 
     /* Download & Downloader Box */
-    .download-grid {
-      display: grid; grid-template-columns: 1fr 1fr; gap: 20px;
-    }
+    .download-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
     @media (max-width: 800px) { .download-grid { grid-template-columns: 1fr; } }
     .card {
       background: var(--card); border: 1px solid var(--border); border-radius: 20px; padding: 24px;
+      box-shadow: 0 14px 36px rgba(0,0,0,0.45);
     }
     .downloader-code {
       font-family: monospace; font-size: 36px; font-weight: 900; letter-spacing: 6px;
-      color: #fca5a5; background: #090910; border: 1.5px dashed rgba(229,9,20,0.55);
+      color: #fca5a5; background: #07070c; border: 1.5px dashed rgba(229,9,20,0.6);
       border-radius: 14px; padding: 14px; text-align: center; direction: ltr; margin: 14px 0;
     }
 
     /* Packages */
-    .section-title { font-size: 26px; font-weight: 900; margin-bottom: 6px; }
+    .section-title { font-size: 26px; font-weight: 900; margin-bottom: 6px; color: #fff; }
     .section-sub { color: var(--muted); font-size: 14.5px; margin-bottom: 20px; }
-    .packages-grid {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(215px, 1fr)); gap: 16px;
-    }
+    .packages-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(215px, 1fr)); gap: 16px; }
     .pkg-card {
-      background: var(--card); border: 1.5px solid var(--border); border-radius: 20px; padding: 22px;
+      background: linear-gradient(160deg, #12121d, #0c0c14);
+      border: 1.5px solid var(--border); border-radius: 20px; padding: 22px;
       display: flex; flex-direction: column; gap: 10px; position: relative; transition: .18s; cursor: pointer;
     }
-    .pkg-card:hover, .pkg-card.selected { border-color: var(--accent); transform: translateY(-3px); box-shadow: 0 14px 32px rgba(229,9,20,0.22); }
+    .pkg-card:hover, .pkg-card.selected { border-color: var(--accent); transform: translateY(-3px); box-shadow: 0 14px 34px rgba(229,9,20,0.25); }
     .pkg-badge {
       position: absolute; top: 14px; left: 14px; background: var(--accent); color: #fff;
       font-size: 11px; font-weight: 900; padding: 3px 10px; border-radius: 99px;
@@ -181,9 +229,9 @@
     /* TV Portal + Status Checker */
     .portal-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 22px; }
     @media (max-width: 900px) { .portal-grid { grid-template-columns: 1fr; } }
-    label { display: block; font-size: 13.5px; font-weight: 800; color: #d4d4d8; margin-bottom: 6px; }
+    label { display: block; font-size: 13.5px; font-weight: 800; color: #e5e7eb; margin-bottom: 6px; }
     input, select {
-      width: 100%; background: #090910; border: 1.5px solid rgba(255,255,255,0.14);
+      width: 100%; background: #07070c; border: 1.5px solid rgba(255,255,255,0.14);
       color: #fff; border-radius: 12px; padding: 12px 14px; font-family: inherit; font-size: 15px; font-weight: 700;
       outline: none; margin-bottom: 14px;
     }
@@ -214,6 +262,7 @@
     }
     footer {
       border-top: 1px solid var(--border); padding: 24px 20px; text-align: center; color: var(--muted); font-size: 13.5px;
+      background: #050508;
     }
   </style>
 </head>
@@ -222,33 +271,41 @@
   <div class="ticker-bar">
     <div class="ticker-label"><span class="ticker-dot"></span> أخبار JOV+</div>
     <div class="ticker-viewport">
-      <div class="ticker-track" id="newsTickerTrack">جاري تحميل آخر الأخبار والعروض...</div>
+      <div class="ticker-track" id="newsTickerTrack">
+        <span>🔥 عرض خاص: اشترك الآن في باقة السنة واحصل على تفعيل فوري تلقائي على شاشتك!</span>
+        <span style="color:#ffd1d6;">•</span>
+        <span>⚽ تغطية حصرية ومباشرة لأقوى البطولات والدوريات العالمية بجودة 4K بدون تقطيع</span>
+      </div>
     </div>
   </div>
 
-  <nav class="nav">
-    <a class="brand" href="/">
-      <div class="logo">J+</div>
-      <div>
-        <div style="font-weight:900;font-size:20px;">JOV+</div>
-        <div style="font-size:12px;color:var(--muted);">منصة الترفيه والبث السحابي</div>
+  <div class="nav-wrap">
+    <nav class="nav">
+      <a class="brand" href="/">
+        <div class="logo">J+</div>
+        <div>
+          <div style="font-weight:900;font-size:20px;">JOV+</div>
+          <div style="font-size:12px;color:var(--muted);">منصة الترفيه والبث السحابي</div>
+        </div>
+      </a>
+      <div class="nav-links">
+        <a href="#showcase">معرض التطبيق</a>
+        <a href="#download">تحميل التطبيق</a>
+        <a href="#packages">الباقات والأسعار</a>
+        <a href="#portal">تفعيل التلفزيون</a>
+        <a href="#status">فحص الاشتراك</a>
+        <a href="/admin" style="color:#fca5a5;">لوحة الإدارة</a>
       </div>
-    </a>
-    <div class="nav-links">
-      <a href="#download">تحميل التطبيق</a>
-      <a href="#packages">الباقات والأسعار</a>
-      <a href="#portal">تفعيل التلفزيون</a>
-      <a href="#status">فحص الاشتراك</a>
-      <a href="/admin" style="color:#fca5a5;">لوحة الإدارة</a>
-    </div>
-  </nav>
+    </nav>
+  </div>
 
   <main class="container">
     <!-- Hero + Dynamic Slider -->
     <section class="hero">
       <div>
+        <div class="hero-badge">🔥 الجيل الجديد JOV+ v21 — Android TV • Car • Mobile</div>
         <h1 id="heroHeadline">عالم الترفيه والرياضة بدقة 4K بين يديك</h1>
-        <p id="heroDescription">شاهد آلاف القنوات المباشرة، الأفلام، المسلسلات، وأقوى البطولات العالمية بدون تقطيع.</p>
+        <p id="heroDescription">شاهد آلاف القنوات المباشرة، الأفلام، المسلسلات، وأقوى البطولات العالمية بدون تقطيع على شاشات Android TV والسيارات والهواتف.</p>
         <div class="hero-actions">
           <a href="#portal" class="btn btn-red">⚡ فعّل شاشتك الآن</a>
           <a href="#download" class="btn btn-glass">📥 تحميل تطبيق JOV+</a>
@@ -257,6 +314,27 @@
       </div>
       <div class="slider-box" id="heroSlider">
         <div class="slider-dots" id="sliderDots"></div>
+        <button class="slider-nav slider-prev" type="button" onclick="prevSlide()">‹</button>
+        <button class="slider-nav slider-next" type="button" onclick="nextSlide()">›</button>
+      </div>
+    </section>
+
+    <!-- Real App Showcase -->
+    <section id="showcase" class="showcase-card">
+      <div>
+        <img src="/images/app_showcase_devices.jpg" alt="JOV+ على شاشات التلفاز والسيارات والهواتف" class="showcase-img" />
+      </div>
+      <div>
+        <h2 class="section-title">🎬 روح تطبيق JOV+ على كل شاشاتك</h2>
+        <p style="color:var(--muted);font-size:14.5px;line-height:1.7;">
+          واجهة سينمائية داكنة مصممة خصيصاً لراحة العين وسهولة التحكم بالريموت أو اللمس، مع مشغل ExoPlayer فائق السرعة وتبديل تلقائي للسيرفرات.
+        </p>
+        <div class="feat-grid">
+          <div class="feat-pill">📺 بث مباشر 4K / FHD<span>قنوات رياضية وترفيهية مستقرة</span></div>
+          <div class="feat-pill">🚗 شاشات السيارات والتلفاز<span>تحكم كامل بالريموت واللمس</span></div>
+          <div class="feat-pill">⚡ تفعيل سحابي تلقائي<span>تفتح شاشتك فور الدفع بـ 5 أرقام</span></div>
+          <div class="feat-pill">🛡️ سيرفرات احتياطية ذكية<span>انتقال صامت عند أي ضغط</span></div>
+        </div>
       </div>
     </section>
 
@@ -352,6 +430,7 @@
   <script>
     let siteCfg = null;
     let slideIdx = 0;
+    let slideCount = 0;
     let slideTimer = null;
 
     async function loadSiteConfig() {
@@ -368,12 +447,13 @@
       document.getElementById("apkDownloadBtn").href = siteCfg.apkDownloadUrl || "/downloads/JOV_PLUS_LATEST.apk";
       document.getElementById("waHeroBtn").href = `https://wa.me/${siteCfg.supportWhatsapp || "962775562006"}`;
 
-      // News Ticker
+      // News Ticker (duplicated for seamless loop)
       const activeNews = (siteCfg.newsTicker || []).filter(n => n.active !== false);
       const track = document.getElementById("newsTickerTrack");
-      track.innerHTML = activeNews.length
+      const singleHtml = activeNews.length
         ? activeNews.map(n => `<span>${n.text}</span>`).join(`<span style="color:#ffd1d6;">•</span>`)
         : `<span>أهلاً بكم في منصة JOV+ للبث المباشر والترفيه</span>`;
+      track.innerHTML = singleHtml + `<span style="color:#ffd1d6;">•</span>` + singleHtml;
 
       // Slider
       renderSlider(siteCfg.slides || []);
@@ -416,11 +496,13 @@
       const dots = document.getElementById("sliderDots");
       box.querySelectorAll(".slide-item").forEach(e => e.remove());
       dots.innerHTML = "";
+      slideCount = slides.length;
       if (!slides.length) return;
       slides.forEach((s, i) => {
         const div = document.createElement("div");
         div.className = "slide-item" + (i === 0 ? " active" : "");
-        if (s.imageUrl) div.style.backgroundImage = `url('${s.imageUrl}')`;
+        const bgUrl = s.imageUrl || (i === 0 ? "/images/hero_sports_4k.jpg" : "/images/hero_cinema_movies.jpg");
+        div.style.backgroundImage = `url('${bgUrl}')`;
         div.innerHTML = `
           <div class="slide-overlay"></div>
           <div class="slide-content">
@@ -436,9 +518,12 @@
       });
       clearInterval(slideTimer);
       if (slides.length > 1) {
-        slideTimer = setInterval(() => showSlide((slideIdx + 1) % slides.length), 4500);
+        slideTimer = setInterval(() => showSlide((slideIdx + 1) % slides.length), 5000);
       }
     }
+
+    function prevSlide() { if (slideCount) showSlide((slideIdx - 1 + slideCount) % slideCount); }
+    function nextSlide() { if (slideCount) showSlide((slideIdx + 1) % slideCount); }
 
     function showSlide(i) {
       const items = document.querySelectorAll(".slide-item");
@@ -502,7 +587,6 @@
         return;
       }
 
-      // Sandbox Mode instant activation
       const sim = await fetch("/api/simulate-payment", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
