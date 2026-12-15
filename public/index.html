@@ -303,7 +303,7 @@
     <!-- Hero + Dynamic Slider -->
     <section class="hero">
       <div>
-        <div class="hero-badge">🔥 الجيل الجديد JOV+ v21 — Android TV • Car • Mobile</div>
+        <div class="hero-badge">🔥 الجيل الجديد JOV+ v30 — Android TV • Car • Mobile • Windows</div>
         <h1 id="heroHeadline">عالم الترفيه والرياضة بدقة 4K بين يديك</h1>
         <p id="heroDescription">شاهد آلاف القنوات المباشرة، الأفلام، المسلسلات، وأقوى البطولات العالمية بدون تقطيع على شاشات Android TV والسيارات والهواتف.</p>
         <div class="hero-actions">
@@ -353,9 +353,12 @@
           <div>
             <h3>📱 تحميل ملف APK المباشر</h3>
             <p style="color:var(--muted);font-size:14px;margin-top:6px;">متوافق مع Android TV، شاشات السيارات، وهواتف وأجهزة Android.</p>
-            <div style="margin:14px 0;font-weight:800;color:#34d399;">الإصدار الحالي: v<span id="apkVersionText">21.0</span></div>
+            <div style="margin:14px 0;font-weight:800;color:#34d399;">الإصدار الحالي: v<span id="apkVersionText">30.0</span></div>
           </div>
-          <a id="apkDownloadBtn" href="/downloads/JOV_PLUS_LATEST.apk" class="btn btn-red" style="width:100%;" download>⬇️ تحميل JOV_PLUS_LATEST.apk</a>
+          <div style="display:flex;flex-direction:column;gap:10px;">
+            <a id="apkDownloadBtn" href="/downloads/JOV_PLUS_LATEST.apk" class="btn btn-red" style="width:100%;" download>⬇️ تحميل JOV_PLUS_LATEST.apk (Android)</a>
+            <a id="winDownloadBtn" href="/downloads/JOV_PLUS_Setup.exe" class="btn btn-glass" style="width:100%;" download>💻 تحميل تطبيق الكمبيوتر (Windows Setup)</a>
+          </div>
         </div>
       </div>
     </section>
@@ -444,7 +447,7 @@
       document.getElementById("heroHeadline").textContent = siteCfg.heroHeadline || "";
       document.getElementById("heroDescription").textContent = siteCfg.heroDescription || "";
       document.getElementById("downloaderCodeBox").textContent = siteCfg.downloaderCode || "784512";
-      document.getElementById("apkVersionText").textContent = siteCfg.apkVersion || "21.0";
+      document.getElementById("apkVersionText").textContent = siteCfg.apkVersion || "30.0";
       document.getElementById("apkDownloadBtn").href = siteCfg.apkDownloadUrl || "/downloads/JOV_PLUS_LATEST.apk";
       document.getElementById("waHeroBtn").href = `https://wa.me/${siteCfg.supportWhatsapp || "962775562006"}`;
 
@@ -595,7 +598,7 @@
       const packageId = document.getElementById("selPackage").value;
       const phone = document.getElementById("inpPhone").value.trim();
       if (!/^\d{5}$/.test(tvId)) {
-        return alert("⚠️ أدخل رقم تلفزيون صحيح مكون من 5 أرقام فقط (بدون JOV).");
+        return alert("⚠️ أدخل رقم تلفزيون صحيح مكون من 5 أرقام فقط.");
       }
       const chk = await fetch("/api/create-checkout", {
         method: "POST",
